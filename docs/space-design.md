@@ -77,3 +77,22 @@ schedules, enabled state, next run) and each job's latest run
 (time, success/failure, short result or failure reason) and save them
 via `saveTaskSnapshot`. Never fabricate a run result: jobs that have
 not run yet get `lastRunOk = null` and display "no run record".
+
+## Motion & startup (2026-12-30)
+
+- Expand/collapse and row insert/remove use Motion layout animation
+  loaded as `LazyMotion(strict) + m + domLayout` (layout without
+  pan/drag); stat counters use NumberFlow digit rolling. 140–240 ms
+  ease-out, transform/opacity only, instant under reduced-motion.
+  Expanded content must be visible immediately — no opacity-from-zero
+  on height animations (it can stick on the first frame).
+- Reopen path: render the persisted last snapshot first, labelled with
+  its snapshot time, then revalidate in the background. Stale data is
+  always labelled; never presented as live.
+- First paint stays 4 requests (HTML/CSS/JS + one `getDashboard`);
+  collapsed groups (e.g. Later) do not mount rows until opened.
+- Widget uses a glance-only module/CSS subset; unused widget-kit
+  layouts must not enter the bundle.
+- Structural budget check: JS 466,298 → 445,402 B,
+  CSS 50,474 → 39,540 B. Verify with byte/request/mounted-row counts,
+  not noisy wall-clock timings.

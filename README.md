@@ -56,6 +56,21 @@ writes the outcome back with `resolveOpRequest`.
   label exists so you can judge whether to trust it.
 - Example task names in the spec are generic placeholders.
 
+## Changelog
+
+- 2026-12-30: motion + startup pass. Group expand/collapse and row
+  reflow use Motion layout animation via `LazyMotion + m + domLayout`
+  (layout without drag, strict mode) instead of the full Motion import;
+  the four stat counters roll digit by digit (NumberFlow, respects
+  reduced-motion). Reopening shows the last snapshot immediately with
+  its snapshot-time label while a fresh one is fetched in the
+  background — never presented as live data. The home-screen widget
+  uses a slim glance-only code path. JS 466,298 → 445,402 B,
+  CSS 50,474 → 39,540 B, first-paint requests still 4.
+- 2026-12-25: unified tool-dashboard design language (light/dark
+  tokens, 20/15/13 type scale, 44px touch targets, inline boot
+  skeleton, collapsed groups mount on open only).
+
 ## License
 
 MIT
